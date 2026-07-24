@@ -12,10 +12,6 @@ import org.apache.commons.io.IOUtils;
 public class LegacyTextDecoder {
 
     public byte[] encode(String content) {
-        try {
-            return IOUtils.toByteArray(content);
-        } catch (IOException exception) {
-            throw new IllegalStateException("Unable to encode content", exception);
-        }
+        return IOUtils.toByteArray(content);
     }
 }
