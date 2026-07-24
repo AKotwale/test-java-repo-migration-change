@@ -13,10 +13,6 @@ import org.apache.commons.io.FileUtils;
 public class LegacyFileAdapter {
 
     public boolean isSymbolicLink(File file) {
-        try {
-            return FileUtils.isSymlink(file);
-        } catch (IOException exception) {
-            throw new IllegalStateException("Unable to inspect file", exception);
-        }
+        return FileUtils.isSymlink(file);
     }
 }
