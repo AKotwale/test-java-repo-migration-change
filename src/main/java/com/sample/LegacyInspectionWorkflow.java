@@ -30,19 +30,9 @@ public class LegacyInspectionWorkflow {
             throws URISyntaxException {
         File file = FileUtils.toFile(fileUrl);
 
-        boolean symbolicLink;
-        try {
-            symbolicLink = FileUtils.isSymlink(file);
-        } catch (IOException exception) {
-            throw new IllegalStateException("Unable to inspect the input file", exception);
-        }
+        boolean symbolicLink = FileUtils.isSymlink(file);
 
-        byte[] payload;
-        try {
-            payload = IOUtils.toByteArray(jsonPayload);
-        } catch (IOException exception) {
-            throw new IllegalStateException("Unable to encode inspection payload", exception);
-        }
+        byte[] payload = IOUtils.toByteArray(jsonPayload);
 
         JsonNode document;
         try {
